@@ -1,16 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.ppu_michal_vasek.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ppu_michal_vasek.HelloController">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+  </columnConstraints>
+  <rowConstraints>
+      <RowConstraints maxHeight="95.59998168945313" minHeight="0.0" prefHeight="47.6" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="200.8" minHeight="10.0" prefHeight="171.79998779296875" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="204.8000244140625" minHeight="10.0" prefHeight="80.60001220703123" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="204.8000244140625" minHeight="10.0" prefHeight="125.60001220703126" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnSpan="2">
+         <children>
+            <MenuBar>
+              <menus>
+                <Menu mnemonicParsing="false" text="MENU">
+                  <items>
+                    <MenuItem mnemonicParsing="false" onAction="#vyprazdnitFrontu" text="Vyprázdnit frontu" />
+                        <MenuItem mnemonicParsing="false" onAction="#reset" text="Reset" />
+                        <MenuItem mnemonicParsing="false" onAction="#zobrazInfo" text="Informace o aplikaci" />
+                        <MenuItem mnemonicParsing="false" onAction="#close" text="Ukončit Aplikaci" />
+                  </items>
+                </Menu>
+              </menus>
+            </MenuBar>
+         </children>
+      </HBox>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0" GridPane.rowIndex="1">
+         <children>
+            <RadioButton fx:id="typProgramuZaklad" mnemonicParsing="false" selected="true" text="Základní (100 Kč)" GridPane.rowIndex="1">
+               <toggleGroup>
+                  <ToggleGroup fx:id="programy" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="typProgramuStandard" mnemonicParsing="false" text="Standard (200 Kč)" toggleGroup="$programy" GridPane.rowIndex="1" />
+            <RadioButton fx:id="typProgramuPremium" mnemonicParsing="false" text="Premium (300 Kč)" toggleGroup="$programy" GridPane.rowIndex="1" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+         <children>
+            <CheckBox fx:id="voskovani" mnemonicParsing="false" text="Voskování (50 Kč)" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+         <children>
+            <Label text="SPZ: " />
+            <TextField fx:id="spz" />
+         </children>
+      </HBox>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.rowIndex="3">
+         <children>
+            <Button fx:id="pridatAuto" mnemonicParsing="false" onAction="#onPridatAutoButtonClick" text="Přidat do Fronty" />
+            <Button fx:id="umytAuto" mnemonicParsing="false" onAction="#onUmytAutoButtonClick" text="Umýt auto" />
+         </children>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+         <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Label text="Počet automobilů na řadě:" />
+                  <Label fx:id="pocetAutomobilu" text="Label">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Label text="Počet umytých aut:" />
+                  <Label fx:id="pocetUmytichAut" text="Label">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Label text="Tržba:" />
+                  <Label fx:id="trzbaLabel" text="Label">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnSpan="3" GridPane.rowIndex="2">
+         <children>
+            <Label text="Celková cena pravě přidaného auta:">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="cenaLabel" text="Label">
+               <font>
+                  <Font name="System Bold" size="25.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </children>
+</GridPane>
